@@ -304,23 +304,44 @@ function leerHistorial() {
 function guardarHistorial(lista) {
   try { localStorage.setItem(CLAVE, JSON.stringify(lista)); return true; } catch (e) { return false; }
 }
-// Numeración AAAA-001: un contador por dispositivo (laptop y celular cuentan por separado) que se reinicia cada año.
+// Numeración AAAA-001: la secuencia nunca se reinicia; el año solo cambia el prefijo.
 function leerContador() {
   try { return JSON.parse(localStorage.getItem('eilat-contador') || '{}'); } catch (e) { return {}; }
 }
 function proximoNumero() {
-  const y = new Date().getFullYear();
   const c = leerContador();
-  const n = (c.year === y ? c.n : 0) + 1;
-  return y + '-' + String(n).padStart(3, '0');
+  const n = (c.n || 0) + 1;
+  return new Date().getFullYear() + '-' + String(n).padStart(3, '0');
 }
 // Se llama solo al guardar por primera vez, así una cotización en blanco no gasta un número.
+// Contador compartido (laptop y celular): Google Apps Script. Pega aquí la URL de la aplicación web (termina en /exec).
+const URL_CONTADOR = 'https://script.google.com/macros/s/AKfycbyFiYKLCQRpwP9sK6UHEeFZcfoLfnoHIzIEJtHoFqpggDpPwBsr5yN7UuNn8VzYQ6LYRQ/exec';
+const DISPOSITIVO = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 'Celular' : 'Laptop';
+async function pedirNumero(accion) {
+  if (!URL_CONTADOR) throw new Error('sin URL');
+  const r = await fetch(URL_CONTADOR + '?accion=' + accion + '&dispositivo=' + encodeURIComponent(DISPOSITIVO), {cache: 'no-store'});
+  if (!r.ok) throw new Error('error ' + r.status);
+  const j = await r.json();
+  if (!j.numero) throw new Error('respuesta inválida');
+  return j.numero;
+}
+async function numeroPrevio() {
+  try { return await pedirNumero('peek'); } catch (e) { return proximoNumero(); }
+}
+// Reserva el número la primera vez que se guarda. Si no hay conexión, usa el contador local de este dispositivo.
+function asegurarNumero(obj, alCambiar) {
+  if (obj.id) return Promise.resolve();
+  if (!obj.reserva) {
+    obj.reserva = pedirNumero('reservar')
+      .catch(() => { obj.sinConexion = true; return reservarNumero(); })
+      .then(n => { obj.numero = n; obj.id = String(Date.now()); alCambiar(); });
+  }
+  return obj.reserva;
+}
 function reservarNumero() {
-  const y = new Date().getFullYear();
-  const c = leerContador();
-  const n = (c.year === y ? c.n : 0) + 1;
-  try { localStorage.setItem('eilat-contador', JSON.stringify({year: y, n: n})); } catch (e) {}
-  return y + '-' + String(n).padStart(3, '0');
+  const n = (leerContador().n || 0) + 1;
+  try { localStorage.setItem('eilat-contador', JSON.stringify({n: n})); } catch (e) {}
+  return new Date().getFullYear() + '-' + String(n).padStart(3, '0');
 }
 
 // Reduce el texto hasta que quepa en su caja fija, sin mover nada de la hoja.
@@ -423,8 +444,8 @@ function render() {
   ajustarTexto($('doc').querySelector('.contenido'), 16, 9);
 }
 
-function autoguardar() {
-  if (!borrador.id) borrador.numero = reservarNumero();
+async function autoguardar() {
+  await asegurarNumero(borrador, () => render());
   const c = calcular();
   const lista = leerHistorial();
   const registro = {
@@ -454,11 +475,13 @@ function programarGuardado() {
   temporizador = setTimeout(autoguardar, 400);
 }
 
-function nuevaCotizacion() {
-  borrador = {id: null, numero: proximoNumero()};
+async function nuevaCotizacion() {
+  borrador = {id: null, numero: '…', reserva: null};
   cargarDatos({cliente: '', telefono: '', concepto: '', cantidad: 1, precio: '', isv: true, reqRtn: false, rtn: ''});
   $('estado').textContent = 'Nueva cotización: se guardará automáticamente al escribir.';
   mostrar('nueva');
+  const previo = await numeroPrevio();
+  if (!borrador.id) { borrador.numero = previo; render(); }
 }
 
 function abrirCotizacion(i) {
@@ -603,11 +626,8 @@ function renderDet() {
   ajustarTexto($('doc-det').querySelector('.pt-filas'), 14, 8);
 }
 
-function autoguardarDet() {
-  if (!det.id) {
-    det.numero = reservarNumero();
-    $('det-solicitud').value = det.numero;
-  }
+async function autoguardarDet() {
+  await asegurarNumero(det, () => { $('det-solicitud').value = det.numero; renderDet(); });
   const c = calcDet();
   const lista = leerHistorial();
   const registro = {
@@ -652,11 +672,13 @@ function cargarDetallada(d) {
   renderDet();
 }
 
-function nuevaDetallada() {
-  det = {id: null, numero: proximoNumero()};
-  cargarDetallada({cliente: '', telefono: '', solicitud: det.numero, reqrtn: false, rtn: '', obs: '', isv: true, lineas: [lineaVacia()]});
+async function nuevaDetallada() {
+  det = {id: null, numero: '…', reserva: null};
+  cargarDetallada({cliente: '', telefono: '', solicitud: '', reqrtn: false, rtn: '', obs: '', isv: true, lineas: [lineaVacia()]});
   $('det-estado').textContent = 'Nueva cotización detallada: se guardará automáticamente.';
   mostrar('detallada');
+  const previo = await numeroPrevio();
+  if (!det.id) { det.numero = previo; $('det-solicitud').value = previo; renderDet(); }
 }
 
 function abrirDetallada(q) {
