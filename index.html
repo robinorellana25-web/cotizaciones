@@ -147,7 +147,7 @@
         <input id="cliente" placeholder="Nombre de la empresa o persona">
         <label for="telefono">WhatsApp del cliente (opcional)</label>
         <input id="telefono" type="tel" inputmode="tel" placeholder="Ej. 9999-9999">
-        <label class="check"><input id="reqRtn" type="checkbox"> Requiere RTN del cliente</label>
+        <label class="check"><input id="reqRtn" type="checkbox"> Agregar identificación fiscal del cliente</label>
         <div id="rtnBox" class="oculto"><label for="rtn">RTN del cliente</label><input id="rtn" placeholder="Ej. 0501-1990-12345"></div>
         <label for="concepto">Concepto del servicio</label>
         <textarea id="concepto"></textarea>
@@ -184,8 +184,8 @@
         <div id="det-num" style="font-size:14px;font-weight:700;margin-bottom:4px"></div>
         <label for="det-cliente">Cliente</label>
         <input id="det-cliente" placeholder="Nombre de la empresa o institución">
-        <label for="det-rtn">RTN del cliente</label>
-        <input id="det-rtn" placeholder="Ej. 05019000044717">
+        <label class="check"><input id="det-reqrtn" type="checkbox"> Agregar identificación fiscal del cliente</label>
+        <div id="det-rtnbox" class="oculto"><label for="det-rtn">RTN del cliente</label><input id="det-rtn" placeholder="Ej. 05019000044717"></div>
         <label for="det-solicitud">Solicitud no.</label>
         <input id="det-solicitud">
         <label for="det-telefono">WhatsApp del cliente (opcional)</label>
@@ -424,14 +424,7 @@ function nombreArchivo() {
 
 async function crearPDF() {
   render();
-  const opciones = {
-    margin: 0,
-    filename: nombreArchivo(),
-    image: {type: 'jpeg', quality: 0.98},
-    html2canvas: {scale: 2, useCORS: true, backgroundColor: '#ffffff'},
-    jsPDF: {unit: 'pt', format: 'letter', orientation: 'portrait'}
-  };
-  return html2pdf().set(opciones).from($('doc')).outputPdf('blob');
+  return pdfDesde($('doc'), nombreArchivo());
 }
 
 function descargarBlob(blob, nombre) {
@@ -549,7 +542,7 @@ function solicitudAuto(num) {
   const p = n => String(n).padStart(2, '0');
   return f.getFullYear() + p(f.getMonth() + 1) + p(f.getDate()) + num;
 }
-function lineaVacia() { return {cant: 1, unidad: 'GLB', concepto: '', valor: ''}; }
+function lineaVacia() { return {cant: 1, unidad: 'GLB', concepto: CONCEPTO_BASE, valor: ''}; }
 
 function calcDet() {
   let sub = 0;
@@ -562,6 +555,7 @@ function calcDet() {
 function datosDet() {
   return {
     cliente: $('det-cliente').value,
+    reqrtn: $('det-reqrtn').checked,
     rtn: $('det-rtn').value,
     solicitud: $('det-solicitud').value,
     telefono: $('det-telefono').value,
@@ -615,7 +609,7 @@ function renderDet() {
       <div class="marca-doc">
         <img class="logo-svg" src="logo-eilat.png" alt="EILAT Agency">
         <div class="fecha" style="margin-top:12px;color:#111">${esc(fechaLarga())}<br>Solicitud no. ${esc($('det-solicitud').value)}</div>
-        <div class="cli"><b>Cliente:</b> ${esc($('det-cliente').value)}<br><b>RTN:</b> ${esc($('det-rtn').value)}</div>
+        <div class="cli"><b>Cliente:</b> ${esc($('det-cliente').value)}${$('det-reqrtn').checked && $('det-rtn').value ? '<br><b>RTN:</b> ' + esc($('det-rtn').value) : ''}</div>
       </div>
     </div>
     <div class="regla"></div>
@@ -673,6 +667,8 @@ function programarDet() {
 function cargarDetallada(d) {
   $('det-cliente').value = d.cliente ?? '';
   $('det-rtn').value = d.rtn ?? '';
+  $('det-reqrtn').checked = !!d.reqrtn;
+  $('det-rtnbox').classList.toggle('oculto', !$('det-reqrtn').checked);
   $('det-solicitud').value = d.solicitud ?? '';
   $('det-telefono').value = d.telefono ?? '';
   $('det-obs').value = d.obs ?? '';
@@ -703,14 +699,33 @@ function nombreDet() {
 
 async function crearPDFDet() {
   renderDet();
-  const opciones = {
-    margin: 0,
-    filename: nombreDet(),
-    image: {type: 'jpeg', quality: 0.98},
-    html2canvas: {scale: 2, useCORS: true, backgroundColor: '#ffffff'},
-    jsPDF: {unit: 'pt', format: 'letter', orientation: 'portrait'}
-  };
-  return html2pdf().set(opciones).from($('doc-det')).outputPdf('blob');
+  return pdfDesde($('doc-det'), nombreDet());
+}
+
+// Copia la plantilla en una capa fija arriba a la izquierda, para que el PDF
+// no herede el desplazamiento de la página (lo que dejaba espacio en blanco arriba).
+async function pdfDesde(elemento, nombre) {
+  const copia = elemento.cloneNode(true);
+  copia.style.minHeight = '0';
+  copia.style.width = '816px';
+  copia.style.boxShadow = 'none';
+  const caja = document.createElement('div');
+  caja.style.cssText = 'position:absolute;left:0;top:0;width:816px;background:#fff;z-index:-1';
+  caja.appendChild(copia);
+  document.body.appendChild(caja);
+  try {
+    window.scrollTo(0, 0);
+    const opciones = {
+      margin: 0,
+      filename: nombre,
+      image: {type: 'jpeg', quality: 0.98},
+      html2canvas: {scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, x: 0, y: 0, width: 816, windowWidth: 816},
+      jsPDF: {unit: 'pt', format: 'letter', orientation: 'portrait'}
+    };
+    return await html2pdf().set(opciones).from(copia).outputPdf('blob');
+  } finally {
+    caja.remove();
+  }
 }
 
 function textoDet() {
@@ -727,6 +742,12 @@ function numeroDet() {
 
 ['det-cliente', 'det-rtn', 'det-solicitud', 'det-telefono', 'det-obs', 'det-isv'].forEach(id => {
   $(id).addEventListener(id === 'det-isv' ? 'change' : 'input', () => { renderDet(); programarDet(); });
+});
+
+$('det-reqrtn').addEventListener('change', () => {
+  $('det-rtnbox').classList.toggle('oculto', !$('det-reqrtn').checked);
+  renderDet();
+  programarDet();
 });
 
 $('det-agregar').addEventListener('click', () => {
