@@ -31,14 +31,16 @@
   .card p{margin:0;font-size:13px;opacity:.85;line-height:1.4}
   .card .abrir{margin-top:auto;font-weight:600;font-size:13px}
   .card.deshabilitada{opacity:.55;cursor:default}
-  .vista-nueva{display:grid;grid-template-columns:330px 1fr;gap:20px;max-width:1280px;margin:0 auto}
+
+  /* Formulario arriba, vista previa abajo */
+  .vista-nueva{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
   .panel{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:16px}
   .panel h2{font-size:16px;margin:0 0 6px}
   #num-txt{font-size:14px;font-weight:700;margin-bottom:4px}
   label{display:block;font-size:13px;color:var(--gris);margin:12px 0 4px}
   input,textarea{width:100%;padding:10px;border:1px solid var(--linea);border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#111;-webkit-text-fill-color:#111}
   input::placeholder,textarea::placeholder{color:#8a919c;-webkit-text-fill-color:#8a919c}
-  textarea{min-height:110px;resize:vertical}
+  textarea{min-height:150px;resize:vertical}
   input[type=number]{-moz-appearance:textfield;appearance:textfield}
   input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
   .fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -50,31 +52,43 @@
   .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .acciones .btn{flex:1 1 auto}
   .aviso{font-size:12px;color:var(--gris);margin-top:10px;line-height:1.4}
-  .doc{position:relative;overflow:hidden;background:#fff;padding:34px 36px 30px;min-height:760px;color:#111;font-size:13px;box-shadow:0 1px 6px rgba(0,0,0,.08);border-radius:6px}
+
+  /* Hoja tamaño carta: 816 x 1056 px. Todo tiene posición fija. */
+  .doc{position:relative;overflow:hidden;background:#fff;width:816px;height:1056px;margin:0 auto;color:#111;font-size:13px;box-shadow:0 1px 6px rgba(0,0,0,.08);border-radius:6px}
   .arco{position:absolute;border-radius:50%;border:26px solid #111;pointer-events:none}
   .a1{width:180px;height:180px;left:-120px;top:-150px}
   .a2{width:320px;height:320px;right:-190px;bottom:-200px}
   .marca-fondo{position:absolute;left:-30px;bottom:70px;width:300px;opacity:.12;pointer-events:none}
-  .cab{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .cab{position:absolute;top:34px;left:44px;right:44px;height:150px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
   .titulo{font-size:15px;font-weight:700;letter-spacing:.5px}
   .fecha{font-size:12px;color:var(--gris);margin-top:2px}
   .emisor{margin-top:20px;font-size:11.5px;line-height:1.5}
   .marca-doc{text-align:right}
   .logo-svg{display:block;width:200px;height:auto;margin-left:auto}
   .cli{margin-top:14px;font-size:12px}
-  .regla{height:3px;background:#111;margin-top:18px}
-  .barra{position:relative;background:#111;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px;margin-top:8px}
-  .concepto{position:relative;white-space:pre-wrap;font-size:15px;line-height:1.5;padding:14px 4px 6px;min-height:150px}
-  .totales{position:relative;margin-left:auto;width:58%;margin-top:26px;font-size:12px}
+  .regla{position:absolute;top:196px;left:44px;right:44px;height:3px;background:#111}
+  .cuerpo{position:absolute;top:210px;left:44px;right:44px;height:460px;display:flex;flex-direction:column}
+  .barra{flex:none;background:#111;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px}
+  .contenido{flex:1;min-height:0;overflow:hidden;margin-top:8px;font-size:15px}
+  .concepto{white-space:pre-wrap;line-height:1.5;padding:12px 4px 6px;font-size:inherit}
+  .tbl{width:100%;border-collapse:collapse;font-size:inherit}
+  .tbl th{background:#111;color:#fff;text-align:left;padding:6px;font-size:.85em;letter-spacing:.5px}
+  .tbl td{padding:6px;vertical-align:top;border-bottom:1px solid #ececec}
+  .tbl td.conc{white-space:pre-wrap;line-height:1.45}
+  .tbl td:first-child{white-space:nowrap}
+  .tbl th.num,.tbl td.num{text-align:right;white-space:nowrap}
+  .obs{white-space:pre-wrap;margin-top:10px;line-height:1.45}
+  .totales{position:absolute;top:690px;right:44px;width:420px;font-size:12px}
   .totales div{display:flex;justify-content:space-between;padding:4px 10px}
   .totales .total{background:#111;color:#fff;font-weight:700;font-size:13px;margin-top:6px;padding:7px 10px}
-  .regla-pie{height:3px;background:#111;margin-top:30px}
-  .pie{position:relative;margin-top:14px;font-size:11px;color:#333;line-height:1.5}
-  .pie .web{color:var(--gris);margin-bottom:12px}
-  .pie p{margin:0 0 8px}
-  .pie .cuentas{margin:4px 0 0}
-  .redes{position:relative;text-align:center;font-size:11px;color:var(--gris);margin-top:14px}
+  .regla-pie{position:absolute;top:880px;left:44px;right:44px;height:3px;background:#111}
+  .pie{position:absolute;top:892px;left:44px;right:44px;font-size:11px;color:#333;line-height:1.5}
+  .pie .web{color:var(--gris);margin-bottom:10px}
+  .pie p{margin:0 0 6px}
+  .pie .cuentas{margin:4px 0 0;white-space:nowrap}
+  .redes{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;color:var(--gris)}
   .redes span{margin:0 10px}
+
   .historial{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
   .item{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   .item b{font-size:15px}
@@ -84,15 +98,9 @@
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;justify-content:center;align-items:flex-start;padding:20px 12px;overflow:auto;z-index:10}
   .caja{background:#fff;border-radius:12px;max-width:720px;width:100%;padding:14px}
   .caja .acciones{justify-content:flex-end;margin:0 0 10px}
-  .tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:10.5px}
-  .tbl th{background:#111;color:#fff;text-align:left;padding:6px;font-size:9.5px;letter-spacing:.5px}
-  .tbl td{padding:8px 6px;vertical-align:top;border-bottom:1px solid #ececec}
-  .tbl td.conc{white-space:pre-wrap;line-height:1.45}
-  .tbl td:first-child{white-space:nowrap}
-  .tbl th.num,.tbl td.num{text-align:right;white-space:nowrap}
-  .obs{font-size:11px;white-space:pre-wrap;margin-top:14px;line-height:1.45}
-  .linea-form{border:1px solid var(--linea);border-radius:8px;padding:10px;margin-top:8px;background:#fcfcfc}
-  @media (max-width:900px){.vista-nueva{grid-template-columns:1fr}.doc{padding:24px 20px;min-height:0}.cab{flex-direction:column}.marca-doc{text-align:left}.logo-svg{margin-left:0}.totales{width:100%}}
+  .caja .doc{zoom:.8;margin:0 auto}
+  @media (max-width:880px){.doc{zoom:.95}}
+  @media (max-width:480px){.doc{zoom:.4}.caja .doc{zoom:.4}}
 </style>
 </head>
 <body>
@@ -148,8 +156,8 @@
         <label for="telefono">WhatsApp del cliente (opcional)</label>
         <input id="telefono" type="tel" inputmode="tel" placeholder="Ej. 9999-9999">
         <label class="check"><input id="reqRtn" type="checkbox"> Agregar identificación fiscal del cliente</label>
-        <div id="rtnBox" class="oculto"><label for="rtn">RTN del cliente</label><input id="rtn" placeholder="Ej. 0501-1990-12345"></div>
-        <label for="concepto">Concepto del servicio</label>
+        <div id="rtnBox" class="oculto"><label for="rtn">RTN del cliente</label><input id="rtn" placeholder="Ej. 05019000044717"></div>
+        <label for="concepto">Descripción del producto o servicio</label>
         <textarea id="concepto"></textarea>
         <div class="fila">
           <div><label for="cantidad">Cantidad</label><input id="cantidad" type="number" min="0" step="1" value="1"></div>
@@ -184,12 +192,12 @@
         <div id="det-num" style="font-size:14px;font-weight:700;margin-bottom:4px"></div>
         <label for="det-cliente">Cliente</label>
         <input id="det-cliente" placeholder="Nombre de la empresa o institución">
-        <label class="check"><input id="det-reqrtn" type="checkbox"> Agregar identificación fiscal del cliente</label>
-        <div id="det-rtnbox" class="oculto"><label for="det-rtn">RTN del cliente</label><input id="det-rtn" placeholder="Ej. 05019000044717"></div>
-        <label for="det-solicitud">Solicitud no.</label>
-        <input id="det-solicitud">
         <label for="det-telefono">WhatsApp del cliente (opcional)</label>
         <input id="det-telefono" type="tel" inputmode="tel" placeholder="Ej. 9999-9999">
+        <label for="det-solicitud">Solicitud no.</label>
+        <input id="det-solicitud">
+        <label class="check"><input id="det-reqrtn" type="checkbox"> Agregar identificación fiscal del cliente</label>
+        <div id="det-rtnbox" class="oculto"><label for="det-rtn">RTN del cliente</label><input id="det-rtn" placeholder="Ej. 05019000044717"></div>
         <h3 style="font-size:14px;margin:18px 0 0">Líneas</h3>
         <div id="det-lineas"></div>
         <button class="btn sec" id="det-agregar" style="margin-top:8px;width:100%">+ Agregar línea</button>
@@ -265,6 +273,18 @@ function siguienteNumero() {
   return String(mayor + 1).padStart(4, '0');
 }
 
+// Reduce el texto hasta que quepa en su caja fija, sin mover nada de la hoja.
+function ajustarTexto(el, max, min) {
+  if (!el) return;
+  let s = max;
+  el.style.fontSize = s + 'px';
+  while (el.scrollHeight > el.clientHeight + 1 && s > min) {
+    s -= 0.5;
+    el.style.fontSize = s + 'px';
+  }
+}
+
+// ---------- Cotización sencilla ----------
 let borrador = {id: null, numero: '0001'};
 let temporizador = null;
 
@@ -325,12 +345,14 @@ function render() {
       </div>
       <div class="marca-doc">
         <img class="logo-svg" src="logo-eilat.png" alt="EILAT Agency">
-        <div class="cli"><b>Cliente:</b> ${esc($('cliente').value)}</div>${$('reqRtn').checked && $('rtn').value ? '<div class="cli"><b>RTN:</b> ' + esc($('rtn').value) + '</div>' : ''}
+        <div class="cli"><b>Cliente:</b> ${esc($('cliente').value)}${$('reqRtn').checked && $('rtn').value ? '<br><b>RTN:</b> ' + esc($('rtn').value) : ''}</div>
       </div>
     </div>
     <div class="regla"></div>
-    <div class="barra">CONCEPTO</div>
-    <div class="concepto">${esc($('concepto').value)}</div>
+    <div class="cuerpo">
+      <div class="barra">CONCEPTO</div>
+      <div class="contenido"><div class="concepto">${esc($('concepto').value)}</div></div>
+    </div>
     <div class="totales">
       <div><span>SUBTOTAL</span><span>${dinero(c.sub)}</span></div>
       <div><span>ISV 15%</span><span>${c.aplica ? dinero(c.isv) : 'No aplica'}</span></div>
@@ -344,6 +366,7 @@ function render() {
       <p class="cuentas">${CUENTAS.slice(0, 2).map(esc).join(' || ')}<br>${CUENTAS.slice(2).map(esc).join(' || ')}</p>
     </div>
     <div class="redes"><span>📷 ${esc(e.redes)}</span><span>f ${esc(e.redes)}</span></div>`;
+  ajustarTexto($('doc').querySelector('.contenido'), 16, 9);
 }
 
 function autoguardar() {
@@ -397,6 +420,9 @@ function mostrar(seccion) {
   ['inicio', 'nueva', 'detallada', 'historial'].forEach(id => $(id).classList.toggle('oculto', id !== seccion));
   $('nav-sup').innerHTML = seccion === 'inicio' ? '' : '<button class="btn sec" data-ir="inicio">← Inicio</button>';
   if (seccion === 'historial') pintarHistorial();
+  // Se vuelve a dibujar con la sección visible, para que el ajuste de texto mida bien.
+  if (seccion === 'nueva') render();
+  if (seccion === 'detallada') renderDet();
   window.scrollTo(0, 0);
 }
 
@@ -415,117 +441,6 @@ function pintarHistorial() {
       </div>
     </div>`).join('');
 }
-
-// ---------- PDF y WhatsApp ----------
-function nombreArchivo() {
-  const cli = ($('cliente').value || 'cliente').replace(/[^\p{L}\p{N} ]/gu, '').trim().replace(/\s+/g, '-');
-  return `Cotizacion-${borrador.numero}-${cli}.pdf`;
-}
-
-async function crearPDF() {
-  render();
-  return pdfDesde($('doc'), nombreArchivo());
-}
-
-function descargarBlob(blob, nombre) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = nombre;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
-
-function numeroWhatsApp() {
-  let d = ($('telefono').value || '').replace(/\D/g, '');
-  if (!d) return '';
-  if (d.length === 8) d = PREFIJO_PAIS + d;
-  return d;
-}
-
-function textoWhatsApp() {
-  const c = calcular();
-  return `Hola ${$('cliente').value || ''}, le comparto la cotización No. ${borrador.numero} de EILAT Agency por ${dinero(c.total)}${c.aplica ? ' (incluye ISV 15%)' : ''}.\n\nConcepto: ${$('concepto').value}`;
-}
-
-$('btn-vista').addEventListener('click', () => {
-  render();
-  $('modal-doc').innerHTML = $('doc').innerHTML;
-  $('modal').classList.remove('oculto');
-});
-
-$('btn-pdf').addEventListener('click', async () => {
-  const btn = $('btn-pdf');
-  btn.disabled = true; btn.textContent = 'Creando PDF…';
-  try {
-    const blob = await crearPDF();
-    descargarBlob(blob, nombreArchivo());
-    $('estado').textContent = 'PDF descargado: ' + nombreArchivo();
-  } catch (err) {
-    $('estado').textContent = 'No se pudo crear el PDF. Intenta de nuevo.';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Descargar PDF';
-  }
-});
-
-$('btn-wa').addEventListener('click', async () => {
-  const btn = $('btn-wa');
-  btn.disabled = true; btn.textContent = 'Preparando…';
-  try {
-    const blob = await crearPDF();
-    const archivo = new File([blob], nombreArchivo(), {type: 'application/pdf'});
-    const texto = textoWhatsApp();
-    if (navigator.canShare && navigator.canShare({files: [archivo]})) {
-      // En el teléfono abre el menú para compartir; elige WhatsApp y el cliente.
-      await navigator.share({files: [archivo], title: 'Cotización ' + borrador.numero, text: texto});
-      $('estado').textContent = 'Cotización compartida.';
-    } else {
-      // Respaldo: descarga el PDF y abre WhatsApp con el mensaje listo.
-      descargarBlob(blob, nombreArchivo());
-      const tel = numeroWhatsApp();
-      const enlace = 'https://wa.me/' + tel + '?text=' + encodeURIComponent(texto);
-      window.open(enlace, '_blank');
-      $('estado').textContent = 'PDF descargado. Adjúntalo en WhatsApp desde el clip 📎.';
-    }
-  } catch (err) {
-    if (err && err.name !== 'AbortError') $('estado').textContent = 'No se pudo compartir. Intenta de nuevo.';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Compartir por WhatsApp';
-  }
-});
-
-document.addEventListener('click', e => {
-  const ir = e.target.closest('[data-ir]');
-  if (ir) {
-    if (ir.dataset.ir === 'nueva') nuevaCotizacion();
-    else if (ir.dataset.ir === 'det-nueva') nuevaDetallada();
-    else mostrar(ir.dataset.ir);
-    return;
-  }
-  const ab = e.target.closest('[data-abrir]');
-  if (ab) { abrirCotizacion(+ab.dataset.abrir); return; }
-  const bo = e.target.closest('[data-borrar]');
-  if (bo) {
-    const lista = leerHistorial();
-    lista.splice(+bo.dataset.borrar, 1);
-    guardarHistorial(lista);
-    pintarHistorial();
-    return;
-  }
-  const ce = e.target.closest('[data-cerrar]');
-  if (ce) $(ce.dataset.cerrar).classList.add('oculto');
-});
-
-document.querySelectorAll('#nueva input,#nueva textarea').forEach(el => el.addEventListener('input', () => { render(); programarGuardado(); }));
-$('isv').addEventListener('change', () => { render(); programarGuardado(); });
-$('reqRtn').addEventListener('change', () => {
-  $('rtnBox').classList.toggle('oculto', !$('reqRtn').checked);
-  render();
-  programarGuardado();
-});
-document.querySelectorAll('input[type=number]').forEach(el => el.addEventListener('wheel', e => { if (document.activeElement === el) e.preventDefault(); }, {passive: false}));
 
 // ---------- Cotización detallada ----------
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -555,10 +470,10 @@ function calcDet() {
 function datosDet() {
   return {
     cliente: $('det-cliente').value,
+    telefono: $('det-telefono').value,
+    solicitud: $('det-solicitud').value,
     reqrtn: $('det-reqrtn').checked,
     rtn: $('det-rtn').value,
-    solicitud: $('det-solicitud').value,
-    telefono: $('det-telefono').value,
     obs: $('det-obs').value,
     isv: $('det-isv').checked,
     lineas: lineas.map(l => ({...l}))
@@ -567,13 +482,13 @@ function datosDet() {
 
 function pintarLineas() {
   $('det-lineas').innerHTML = lineas.map((l, i) => `
-    <div class="linea-form">
+    <div class="linea-form" style="border:1px solid var(--linea);border-radius:8px;padding:10px;margin-top:8px;background:#fcfcfc">
       <div class="fila">
         <div><label>Cantidad</label><input type="number" min="0" step="1" data-i="${i}" data-f="cant" value="${esc(l.cant)}"></div>
         <div><label>Unidad</label><input data-i="${i}" data-f="unidad" value="${esc(l.unidad)}" placeholder="GLB, UNI, etc."></div>
       </div>
-      <label>Concepto</label>
-      <textarea data-i="${i}" data-f="concepto" style="min-height:90px">${esc(l.concepto)}</textarea>
+      <label>Descripción</label>
+      <textarea data-i="${i}" data-f="concepto" style="min-height:110px">${esc(l.concepto)}</textarea>
       <div class="fila">
         <div><label>Valor unitario (L)</label><input type="number" min="0" step="0.01" data-i="${i}" data-f="valor" value="${esc(l.valor)}" placeholder="0.00"></div>
         <div></div>
@@ -613,11 +528,15 @@ function renderDet() {
       </div>
     </div>
     <div class="regla"></div>
-    <table class="tbl">
-      <thead><tr><th>UNIDADES</th><th>CONCEPTO</th><th class="num">VALOR/U</th><th class="num">SUBTOTAL</th></tr></thead>
-      <tbody>${filas}</tbody>
-    </table>
-    ${obs}
+    <div class="cuerpo">
+      <div class="contenido">
+        <table class="tbl">
+          <thead><tr><th>UNIDADES</th><th>CONCEPTO</th><th class="num">VALOR/U</th><th class="num">SUBTOTAL</th></tr></thead>
+          <tbody>${filas}</tbody>
+        </table>
+        ${obs}
+      </div>
+    </div>
     <div class="totales">
       <div><span>SUBTOTAL</span><span>${dinero(c.sub)}</span></div>
       <div><span>ISV 15%</span><span>${c.aplica ? dinero(c.isv) : 'No aplica'}</span></div>
@@ -631,6 +550,7 @@ function renderDet() {
       <p class="cuentas">${CUENTAS.slice(0, 2).map(esc).join(' || ')}<br>${CUENTAS.slice(2).map(esc).join(' || ')}</p>
     </div>
     <div class="redes"><span>📷 ${esc(EMISOR.redes)}</span><span>f ${esc(EMISOR.redes)}</span></div>`;
+  ajustarTexto($('doc-det').querySelector('.contenido'), 12, 7);
 }
 
 function autoguardarDet() {
@@ -666,11 +586,11 @@ function programarDet() {
 
 function cargarDetallada(d) {
   $('det-cliente').value = d.cliente ?? '';
-  $('det-rtn').value = d.rtn ?? '';
-  $('det-reqrtn').checked = !!d.reqrtn;
-  $('det-rtnbox').classList.toggle('oculto', !$('det-reqrtn').checked);
-  $('det-solicitud').value = d.solicitud ?? '';
   $('det-telefono').value = d.telefono ?? '';
+  $('det-solicitud').value = d.solicitud ?? '';
+  $('det-reqrtn').checked = !!d.reqrtn;
+  $('det-rtn').value = d.rtn ?? '';
+  $('det-rtnbox').classList.toggle('oculto', !$('det-reqrtn').checked);
   $('det-obs').value = d.obs ?? '';
   $('det-isv').checked = d.isv !== false;
   lineas = (d.lineas && d.lineas.length) ? d.lineas.map(l => ({...l})) : [lineaVacia()];
@@ -680,7 +600,7 @@ function cargarDetallada(d) {
 
 function nuevaDetallada() {
   det = {id: null, numero: siguienteNumero()};
-  cargarDetallada({cliente: '', rtn: '', solicitud: solicitudAuto(det.numero), telefono: '', obs: '', isv: true, lineas: [lineaVacia()]});
+  cargarDetallada({cliente: '', telefono: '', solicitud: solicitudAuto(det.numero), reqrtn: false, rtn: '', obs: '', isv: true, lineas: [lineaVacia()]});
   $('det-estado').textContent = 'Nueva cotización detallada: se guardará automáticamente.';
   mostrar('detallada');
 }
@@ -697,20 +617,29 @@ function nombreDet() {
   return `Cotizacion-${det.numero}-${cli}.pdf`;
 }
 
+function nombreArchivo() {
+  const cli = ($('cliente').value || 'cliente').replace(/[^\p{L}\p{N} ]/gu, '').trim().replace(/\s+/g, '-');
+  return `Cotizacion-${borrador.numero}-${cli}.pdf`;
+}
+
 async function crearPDFDet() {
   renderDet();
   return pdfDesde($('doc-det'), nombreDet());
 }
 
-// Copia la plantilla en una capa fija arriba a la izquierda, para que el PDF
-// no herede el desplazamiento de la página (lo que dejaba espacio en blanco arriba).
+async function crearPDF() {
+  render();
+  return pdfDesde($('doc'), nombreArchivo());
+}
+
+// Copia la hoja en una capa fija arriba a la izquierda y la convierte en PDF tamaño carta.
 async function pdfDesde(elemento, nombre) {
   const copia = elemento.cloneNode(true);
-  copia.style.minHeight = '0';
-  copia.style.width = '816px';
+  copia.style.zoom = '1';
   copia.style.boxShadow = 'none';
+  copia.style.borderRadius = '0';
   const caja = document.createElement('div');
-  caja.style.cssText = 'position:absolute;left:0;top:0;width:816px;background:#fff;z-index:-1';
+  caja.style.cssText = 'position:absolute;left:0;top:0;width:816px;height:1056px;background:#fff;z-index:-1;overflow:hidden';
   caja.appendChild(copia);
   document.body.appendChild(caja);
   try {
@@ -718,8 +647,8 @@ async function pdfDesde(elemento, nombre) {
     const opciones = {
       margin: 0,
       filename: nombre,
-      image: {type: 'jpeg', quality: 0.98},
-      html2canvas: {scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, x: 0, y: 0, width: 816, windowWidth: 816},
+      image: {type: 'jpeg', quality: 0.92},
+      html2canvas: {scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, x: 0, y: 0, width: 816, height: 1056, windowWidth: 816, windowHeight: 1056},
       jsPDF: {unit: 'pt', format: 'letter', orientation: 'portrait'}
     };
     return await html2pdf().set(opciones).from(copia).outputPdf('blob');
@@ -740,10 +669,108 @@ function numeroDet() {
   return d;
 }
 
-['det-cliente', 'det-rtn', 'det-solicitud', 'det-telefono', 'det-obs', 'det-isv'].forEach(id => {
-  $(id).addEventListener(id === 'det-isv' ? 'change' : 'input', () => { renderDet(); programarDet(); });
+function descargarBlob(blob, nombre) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = nombre;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function numeroWhatsApp() {
+  let d = ($('telefono').value || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.length === 8) d = PREFIJO_PAIS + d;
+  return d;
+}
+
+function textoWhatsApp() {
+  const c = calcular();
+  return `Hola ${$('cliente').value || ''}, le comparto la cotización No. ${borrador.numero} de EILAT Agency por ${dinero(c.total)}${c.aplica ? ' (incluye ISV 15%)' : ''}.\n\nConcepto: ${$('concepto').value}`;
+}
+
+// ---------- Eventos: cotización sencilla ----------
+$('btn-vista').addEventListener('click', () => {
+  render();
+  $('modal-doc').innerHTML = $('doc').innerHTML;
+  $('modal').classList.remove('oculto');
 });
 
+$('btn-pdf').addEventListener('click', async () => {
+  const btn = $('btn-pdf');
+  btn.disabled = true; btn.textContent = 'Creando PDF…';
+  try {
+    const blob = await crearPDF();
+    descargarBlob(blob, nombreArchivo());
+    $('estado').textContent = 'PDF descargado: ' + nombreArchivo();
+  } catch (err) {
+    $('estado').textContent = 'No se pudo crear el PDF. Intenta de nuevo.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Descargar PDF';
+  }
+});
+
+$('btn-wa').addEventListener('click', async () => {
+  const btn = $('btn-wa');
+  btn.disabled = true; btn.textContent = 'Preparando…';
+  try {
+    const blob = await crearPDF();
+    const archivo = new File([blob], nombreArchivo(), {type: 'application/pdf'});
+    const texto = textoWhatsApp();
+    if (navigator.canShare && navigator.canShare({files: [archivo]})) {
+      await navigator.share({files: [archivo], title: 'Cotización ' + borrador.numero, text: texto});
+      $('estado').textContent = 'Cotización compartida.';
+    } else {
+      descargarBlob(blob, nombreArchivo());
+      const tel = numeroWhatsApp();
+      window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(texto), '_blank');
+      $('estado').textContent = 'PDF descargado. Adjúntalo en WhatsApp desde el clip 📎.';
+    }
+  } catch (err) {
+    if (err && err.name !== 'AbortError') $('estado').textContent = 'No se pudo compartir. Intenta de nuevo.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Compartir por WhatsApp';
+  }
+});
+
+document.addEventListener('click', e => {
+  const ir = e.target.closest('[data-ir]');
+  if (ir) {
+    if (ir.dataset.ir === 'nueva') nuevaCotizacion();
+    else if (ir.dataset.ir === 'det-nueva') nuevaDetallada();
+    else mostrar(ir.dataset.ir);
+    return;
+  }
+  const ab = e.target.closest('[data-abrir]');
+  if (ab) { abrirCotizacion(+ab.dataset.abrir); return; }
+  const bo = e.target.closest('[data-borrar]');
+  if (bo) {
+    const lista = leerHistorial();
+    lista.splice(+bo.dataset.borrar, 1);
+    guardarHistorial(lista);
+    pintarHistorial();
+    return;
+  }
+  const ce = e.target.closest('[data-cerrar]');
+  if (ce) $(ce.dataset.cerrar).classList.add('oculto');
+});
+
+document.querySelectorAll('#nueva input,#nueva textarea').forEach(el => el.addEventListener('input', () => { render(); programarGuardado(); }));
+$('isv').addEventListener('change', () => { render(); programarGuardado(); });
+$('reqRtn').addEventListener('change', () => {
+  $('rtnBox').classList.toggle('oculto', !$('reqRtn').checked);
+  render();
+  programarGuardado();
+});
+
+// ---------- Eventos: cotización detallada ----------
+['det-cliente', 'det-telefono', 'det-solicitud', 'det-rtn', 'det-obs'].forEach(id => {
+  $(id).addEventListener('input', () => { renderDet(); programarDet(); });
+});
+$('det-isv').addEventListener('change', () => { renderDet(); programarDet(); });
 $('det-reqrtn').addEventListener('change', () => {
   $('det-rtnbox').classList.toggle('oculto', !$('det-reqrtn').checked);
   renderDet();
@@ -808,8 +835,7 @@ $('det-wa').addEventListener('click', async () => {
       $('det-estado').textContent = 'Cotización compartida.';
     } else {
       descargarBlob(blob, nombreDet());
-      const tel = numeroDet();
-      window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(texto), '_blank');
+      window.open('https://wa.me/' + numeroDet() + '?text=' + encodeURIComponent(texto), '_blank');
       $('det-estado').textContent = 'PDF descargado. Adjúntalo en WhatsApp desde el clip 📎.';
     }
   } catch (err) {
@@ -818,6 +844,8 @@ $('det-wa').addEventListener('click', async () => {
     btn.disabled = false; btn.textContent = 'Compartir por WhatsApp';
   }
 });
+
+document.querySelectorAll('input[type=number]').forEach(el => el.addEventListener('wheel', e => { if (document.activeElement === el) e.preventDefault(); }, {passive: false}));
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
