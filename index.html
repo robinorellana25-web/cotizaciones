@@ -194,7 +194,7 @@
         <label class="check"><input id="reqRtn" type="checkbox"> Agregar identificación fiscal del cliente</label>
         <div id="rtnBox" class="oculto"><label for="rtn">RTN del cliente</label><input id="rtn" placeholder="Ej. 05019000044717"></div>
         <label for="concepto">Descripción del producto o servicio</label>
-        <textarea id="concepto"></textarea>
+        <textarea id="concepto" placeholder="Describe el producto o servicio"></textarea>
         <div class="fila">
           <div><label for="cantidad">Cantidad</label><input id="cantidad" type="number" min="0" step="1" value="1"></div>
           <div><label for="precio">Precio unitario (L)</label><input id="precio" type="number" min="0" step="0.01" placeholder="0.00"></div>
@@ -353,7 +353,7 @@ function datosActuales() {
 function cargarDatos(d) {
   $('cliente').value = d.cliente ?? '';
   $('telefono').value = d.telefono ?? '';
-  $('concepto').value = d.concepto ?? CONCEPTO_BASE;
+  $('concepto').value = (d.concepto ?? '') === CONCEPTO_BASE ? '' : (d.concepto ?? '');
   $('cantidad').value = d.cantidad ?? 1;
   $('precio').value = d.precio ?? '';
   $('isv').checked = d.isv !== false;
@@ -441,7 +441,7 @@ function programarGuardado() {
 
 function nuevaCotizacion() {
   borrador = {id: null, numero: siguienteNumero()};
-  cargarDatos({cliente: '', telefono: '', concepto: CONCEPTO_BASE, cantidad: 1, precio: '', isv: true, reqRtn: false, rtn: ''});
+  cargarDatos({cliente: '', telefono: '', concepto: '', cantidad: 1, precio: '', isv: true, reqRtn: false, rtn: ''});
   $('estado').textContent = 'Nueva cotización: se guardará automáticamente al escribir.';
   mostrar('nueva');
 }
@@ -497,7 +497,7 @@ function solicitudAuto(num) {
   const p = n => String(n).padStart(2, '0');
   return f.getFullYear() + p(f.getMonth() + 1) + p(f.getDate()) + num;
 }
-function lineaVacia() { return {cant: 1, unidad: 'GLB', concepto: CONCEPTO_BASE, valor: ''}; }
+function lineaVacia() { return {cant: 1, unidad: 'GLB', concepto: '', valor: ''}; }
 
 function calcDet() {
   let sub = 0;
@@ -528,7 +528,7 @@ function pintarLineas() {
         <div><label>Unidad</label><input data-i="${i}" data-f="unidad" value="${esc(l.unidad)}" placeholder="GLB, UNI, etc."></div>
       </div>
       <label>Descripción</label>
-      <textarea data-i="${i}" data-f="concepto" style="min-height:110px">${esc(l.concepto)}</textarea>
+      <textarea data-i="${i}" data-f="concepto" placeholder="Describe el producto o servicio" style="min-height:110px">${esc(l.concepto)}</textarea>
       <div class="fila">
         <div><label>Valor unitario (L)</label><input type="number" min="0" step="0.01" data-i="${i}" data-f="valor" value="${esc(l.valor)}" placeholder="0.00"></div>
         <div></div>
@@ -628,7 +628,7 @@ function cargarDetallada(d) {
   $('det-rtnbox').classList.toggle('oculto', !$('det-reqrtn').checked);
   $('det-obs').value = d.obs ?? '';
   $('det-isv').checked = d.isv !== false;
-  lineas = (d.lineas && d.lineas.length) ? d.lineas.map(l => ({...l})) : [lineaVacia()];
+  lineas = (d.lineas && d.lineas.length) ? d.lineas.map(l => ({...l, concepto: l.concepto === CONCEPTO_BASE ? '' : (l.concepto ?? '')})) : [lineaVacia()];
   pintarLineas();
   renderDet();
 }
@@ -894,7 +894,7 @@ if ('serviceWorker' in navigator) {
 }
 
 borrador = {id: null, numero: siguienteNumero()};
-cargarDatos({cliente: '', telefono: '', concepto: CONCEPTO_BASE, cantidad: 1, precio: '', isv: true, reqRtn: false, rtn: ''});
+cargarDatos({cliente: '', telefono: '', concepto: '', cantidad: 1, precio: '', isv: true, reqRtn: false, rtn: ''});
 mostrar('inicio');
 </script>
 </body>
