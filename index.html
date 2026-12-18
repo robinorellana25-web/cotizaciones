@@ -122,7 +122,8 @@
   .pt-pie .cuentas{text-transform:uppercase;font-size:13px;white-space:nowrap}
   .pt-redes{position:absolute;top:1160px;left:0;right:0;text-align:center;font-size:15px;font-weight:600;line-height:20px}
   .pt-redes span{display:inline-flex;align-items:center;gap:8px;margin:0 14px}
-  .pt-redes svg{width:20px;height:20px}
+  img.ico-red{border-radius:50%;vertical-align:middle}
+  .pt-redes img.ico-red{width:20px;height:20px}
 
   .historial{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
   .item{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -319,9 +320,9 @@ function ajustarTexto(el, max, min) {
   }
 }
 
-// Los SVG de redes (mismo diseño de la imagen de referencia)
-const ICONO_IG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><rect x="6" y="6" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.3" cy="8.7" r="0.9" fill="#fff"/></svg>';
-const ICONO_FB = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><path d="M13.2 19v-5.6h1.9l.3-2.2h-2.2V9.8c0-.6.2-1.1 1.1-1.1h1.2V6.7c-.2 0-.9-.1-1.7-.1-1.7 0-2.9 1-2.9 2.9v1.7H9.9v2.2h1.9V19z" fill="#fff"/></svg>';
+// Íconos de redes: logos oficiales subidos al repositorio (cuadro negro con símbolo blanco; se recortan en círculo con CSS)
+const ICONO_IG = '<img class="ico-red" src="Instagram.png" alt="">';
+const ICONO_FB = '<img class="ico-red" src="Facebook.png" alt="">';
 
 // ---------- Cotización sencilla ----------
 let borrador = {id: null, numero: '0001'};
@@ -404,7 +405,7 @@ function render() {
       <p><b>Métodos de Pago: Transferencia cuenta</b><br>${esc(e.nombre)}</p>
       <p class="cuentas">${CUENTAS.slice(0, 2).map(esc).join(' || ')}<br>${CUENTAS.slice(2).map(esc).join(' || ')}</p>
     </div>
-    <div class="redes"><span>📷 ${esc(e.redes)}</span><span>f ${esc(e.redes)}</span></div>`;
+    <div class="redes"><span><img class="ico-red" src="Instagram.png" alt="" style="width:13px;height:13px;vertical-align:-2px"> ${esc(e.redes)}</span><span><img class="ico-red" src="Facebook.png" alt="" style="width:13px;height:13px;vertical-align:-2px"> ${esc(e.redes)}</span></div>`;
   ajustarTexto($('doc').querySelector('.contenido'), 16, 9);
 }
 
