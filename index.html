@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="EILAT">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <title>Cotizaciones EILAT</title>
 <style>
   :root{color-scheme:light;--gris:#5b6470;--linea:#dfe3ea;--fondo:#f2f2f2}
@@ -55,6 +56,8 @@
 
   /* Hoja tamaño carta: 816 x 1056 px. Todo tiene posición fija. */
   .doc{position:relative;overflow:hidden;background:#fff;width:816px;height:1056px;margin:0 auto;color:#111;font-size:13px;box-shadow:0 1px 6px rgba(0,0,0,.08);border-radius:6px}
+
+  /* Plantilla cotización sencilla */
   .arco{position:absolute;border-radius:50%;border:26px solid #111;pointer-events:none}
   .a1{width:180px;height:180px;left:-120px;top:-150px}
   .a2{width:320px;height:320px;right:-190px;bottom:-200px}
@@ -71,13 +74,6 @@
   .barra{flex:none;background:#111;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 12px}
   .contenido{flex:1;min-height:0;overflow:hidden;margin-top:8px;font-size:15px}
   .concepto{white-space:pre-wrap;line-height:1.5;padding:12px 4px 6px;font-size:inherit}
-  .tbl{width:100%;border-collapse:collapse;font-size:inherit}
-  .tbl th{background:#111;color:#fff;text-align:left;padding:6px;font-size:.85em;letter-spacing:.5px}
-  .tbl td{padding:6px;vertical-align:top;border-bottom:1px solid #ececec}
-  .tbl td.conc{white-space:pre-wrap;line-height:1.45}
-  .tbl td:first-child{white-space:nowrap}
-  .tbl th.num,.tbl td.num{text-align:right;white-space:nowrap}
-  .obs{white-space:pre-wrap;margin-top:10px;line-height:1.45}
   .totales{position:absolute;top:690px;right:44px;width:420px;font-size:12px}
   .totales div{display:flex;justify-content:space-between;padding:4px 10px}
   .totales .total{background:#111;color:#fff;font-weight:700;font-size:13px;margin-top:6px;padding:7px 10px}
@@ -88,6 +84,45 @@
   .pie .cuentas{margin:4px 0 0;white-space:nowrap}
   .redes{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;color:var(--gris)}
   .redes span{margin:0 10px}
+
+  /* Plantilla cotización detallada (diseño de la imagen de referencia) */
+  #doc-det{font-family:Poppins,system-ui,sans-serif;color:#111}
+  .pt-arco{position:absolute;border-radius:50%;border-style:solid;border-color:#111;pointer-events:none}
+  .pt-a1{width:250px;height:250px;left:-20px;top:-170px;border-width:36px}
+  .pt-a3{width:200px;height:200px;right:-90px;top:-150px;border-width:28px}
+  .pt-a2{width:340px;height:340px;right:-170px;bottom:-190px;border-width:38px}
+  .pt-fondo{position:absolute;left:40px;bottom:60px;width:430px;opacity:.1;pointer-events:none}
+  .pt-g{position:absolute;border-radius:50%;background:#ececec;pointer-events:none}
+  .pt-g1{left:-30px;bottom:-40px;width:90px;height:140px}
+  .pt-g2{left:575px;bottom:-30px;width:70px;height:70px}
+  .pt-cab{position:absolute;top:96px;left:57px;right:57px;height:150px}
+  .pt-titulo{font-size:16px;font-weight:700;letter-spacing:.3px}
+  .pt-emisor{position:absolute;left:0;top:58px;font-size:14.5px;line-height:1.5}
+  .pt-emisor strong{font-weight:700}
+  .pt-logo{position:absolute;right:0;top:-22px;width:270px}
+  .pt-datos{position:absolute;right:0;top:44px;text-align:right;font-size:13px;line-height:1.5}
+  .pt-regla{position:absolute;top:255px;left:57px;width:757px;height:4px;background:#111}
+  .pt-bar,.pt-fila{display:grid;grid-template-columns:131px 349px 85px 149px 43px}
+  .pt-bar{position:absolute;top:266px;left:57px;width:757px;height:28px;background:#111;color:#fff;border-radius:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.3px}
+  .pt-bar > div:first-child{padding-left:20px}
+  .pt-bar .r,.pt-fila .r{text-align:right}
+  .pt-filas{position:absolute;top:300px;left:57px;width:757px;height:400px;overflow:hidden;font-size:14px}
+  .pt-fila{padding:7px 0;border-bottom:1px solid #ececec;line-height:1.4}
+  .pt-fila .u{padding-left:20px;white-space:nowrap}
+  .pt-fila .c{white-space:pre-wrap;padding-right:14px}
+  .pt-obs{white-space:pre-wrap;margin-top:10px;line-height:1.45;padding:0 4px}
+  .pt-totales{position:absolute;top:706px;left:429px;width:333px;font-size:13px;font-weight:600}
+  .pt-totales > div{display:flex;justify-content:space-between;height:23px;line-height:23px;padding:0 10px 0 30px}
+  .pt-totales > .pt-tot{margin-top:3px;height:29px;line-height:29px;background:#111;color:#fff;border-radius:6px;font-weight:700}
+  .pt-regla-pie{position:absolute;top:870px;left:57px;width:757px;height:2px;background:#111}
+  .pt-pie{position:absolute;top:874px;left:57px;width:757px;font-size:14px;line-height:20px;color:#111}
+  .pt-pie .web{font-size:13px;color:#333}
+  .pt-pie p{margin:0}
+  .pt-pie .nota{margin-top:8px;max-width:520px}
+  .pt-pie .cuentas{text-transform:uppercase;font-size:13px;white-space:nowrap}
+  .pt-redes{position:absolute;top:1160px;left:0;right:0;text-align:center;font-size:15px;font-weight:600;line-height:20px}
+  .pt-redes span{display:inline-flex;align-items:center;gap:8px;margin:0 14px}
+  .pt-redes svg{width:20px;height:20px}
 
   .historial{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
   .item{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -283,6 +318,10 @@ function ajustarTexto(el, max, min) {
     el.style.fontSize = s + 'px';
   }
 }
+
+// Los SVG de redes (mismo diseño de la imagen de referencia)
+const ICONO_IG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><rect x="6" y="6" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.3" cy="8.7" r="0.9" fill="#fff"/></svg>';
+const ICONO_FB = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><path d="M13.2 19v-5.6h1.9l.3-2.2h-2.2V9.8c0-.6.2-1.1 1.1-1.1h1.2V6.7c-.2 0-.9-.1-1.7-.1-1.7 0-2.9 1-2.9 2.9v1.7H9.9v2.2h1.9V19z" fill="#fff"/></svg>';
 
 // ---------- Cotización sencilla ----------
 let borrador = {id: null, numero: '0001'};
@@ -506,51 +545,43 @@ function renderDet() {
   const filas = lineas.map(l => {
     const valor = parseFloat(l.valor) || 0;
     const sub = (parseFloat(l.cant) || 0) * valor;
-    return `<tr><td>${esc(l.cant)} ${esc(l.unidad)}</td><td class="conc">${esc(l.concepto)}</td><td class="num">${dinero(valor)}</td><td class="num">${dinero(sub)}</td></tr>`;
+    return `<div class="pt-fila"><div class="u">${esc(l.cant)} ${esc(l.unidad)}</div><div class="c">${esc(l.concepto)}</div><div class="r">${dinero(valor)}</div><div class="r">${dinero(sub)}</div><div></div></div>`;
   }).join('');
-  const obs = $('det-obs').value ? `<div class="obs">${esc($('det-obs').value)}</div>` : '';
+  const obs = $('det-obs').value ? `<div class="pt-obs">${esc($('det-obs').value)}</div>` : '';
+  const rtnCli = $('det-reqrtn').checked && $('det-rtn').value ? '<br><b>RTN:</b> ' + esc($('det-rtn').value) : '';
   $('doc-det').innerHTML = `
-    <div class="arco a1"></div><div class="arco a2"></div><img class="marca-fondo" src="logo-eilat.png" alt="">
-    <div class="cab">
-      <div>
-        <div class="titulo">COTIZACION</div>
-        <div class="emisor">
-          <strong>${esc(EMISOR.nombre)}</strong><br>
-          ${esc(EMISOR.direccion)}<br>
-          <b>RTN:</b> ${esc(EMISOR.rtn)}<br>
-          ${esc(EMISOR.correo)}
-        </div>
+    <div class="pt-arco pt-a1"></div><div class="pt-arco pt-a3"></div><div class="pt-arco pt-a2"></div>
+    <div class="pt-g pt-g1"></div><div class="pt-g pt-g2"></div>
+    <img class="pt-fondo" src="logo-eilat.png" alt="">
+    <div class="pt-cab">
+      <div class="pt-titulo">COTIZACION</div>
+      <div class="pt-emisor">
+        <strong>${esc(EMISOR.nombre)}</strong><br>
+        ${esc(EMISOR.direccion)}<br>
+        <b>RTN:</b> ${esc(EMISOR.rtn)}<br>
+        ${esc(EMISOR.correo)}
       </div>
-      <div class="marca-doc">
-        <img class="logo-svg" src="logo-eilat.png" alt="EILAT Agency">
-        <div class="fecha" style="margin-top:12px;color:#111">${esc(fechaLarga())}<br>Solicitud no. ${esc($('det-solicitud').value)}</div>
-        <div class="cli"><b>Cliente:</b> ${esc($('det-cliente').value)}${$('det-reqrtn').checked && $('det-rtn').value ? '<br><b>RTN:</b> ' + esc($('det-rtn').value) : ''}</div>
-      </div>
+      <img class="pt-logo" src="logo-eilat.png" alt="EILAT Agency">
+      <div class="pt-datos">${esc(fechaLarga())}<br>Solicitud no. ${esc($('det-solicitud').value)}<br><b>Cliente:</b> ${esc($('det-cliente').value)}${rtnCli}</div>
     </div>
-    <div class="regla"></div>
-    <div class="cuerpo">
-      <div class="contenido">
-        <table class="tbl">
-          <thead><tr><th>UNIDADES</th><th>CONCEPTO</th><th class="num">VALOR/U</th><th class="num">SUBTOTAL</th></tr></thead>
-          <tbody>${filas}</tbody>
-        </table>
-        ${obs}
-      </div>
-    </div>
-    <div class="totales">
+    <div class="pt-regla"></div>
+    <div class="pt-bar"><div>UNIDADES</div><div>CONCEPTO</div><div class="r">VALOR/U</div><div class="r">SUBTOTAL</div><div></div></div>
+    <div class="pt-filas">${filas}${obs}</div>
+    <div class="pt-totales">
       <div><span>SUBTOTAL</span><span>${dinero(c.sub)}</span></div>
-      <div><span>ISV 15%</span><span>${c.aplica ? dinero(c.isv) : 'No aplica'}</span></div>
-      <div class="total"><span>TOTAL</span><span>${dinero(c.total)}</span></div>
+      <div><span>ISV</span><span>${c.aplica ? dinero(c.isv) : 'No aplica'}</span></div>
+      <div class="pt-tot"><span>TOTAL</span><span>${dinero(c.total)}</span></div>
     </div>
-    <div class="regla-pie"></div>
-    <div class="pie">
+    <div class="pt-regla-pie"></div>
+    <div class="pt-pie">
       <div class="web">${esc(EMISOR.web)}</div>
-      <p><b>NOTA:</b> En caso de solicitar otro método de pago, está sujeto a otros costos.</p>
-      <p><b>Métodos de Pago: Transferencia cuenta</b><br>${esc(EMISOR.nombre)}</p>
+      <p class="nota"><b>NOTA:</b> En caso de solicitar otro método de pago, está sujeto a otros costos.</p>
+      <p><b>Métodos de Pago: Transferencia cuenta</b></p>
+      <p>${esc(EMISOR.nombre)}</p>
       <p class="cuentas">${CUENTAS.slice(0, 2).map(esc).join(' || ')}<br>${CUENTAS.slice(2).map(esc).join(' || ')}</p>
     </div>
-    <div class="redes"><span>📷 ${esc(EMISOR.redes)}</span><span>f ${esc(EMISOR.redes)}</span></div>`;
-  ajustarTexto($('doc-det').querySelector('.contenido'), 12, 7);
+    <div class="pt-redes"><span>${ICONO_IG} ${esc(EMISOR.redes)}</span><span>${ICONO_FB} ${esc(EMISOR.redes)}</span></div>`;
+  ajustarTexto($('doc-det').querySelector('.pt-filas'), 14, 8);
 }
 
 function autoguardarDet() {
@@ -725,8 +756,7 @@ $('btn-wa').addEventListener('click', async () => {
       $('estado').textContent = 'Cotización compartida.';
     } else {
       descargarBlob(blob, nombreArchivo());
-      const tel = numeroWhatsApp();
-      window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(texto), '_blank');
+      window.open('https://wa.me/' + numeroWhatsApp() + '?text=' + encodeURIComponent(texto), '_blank');
       $('estado').textContent = 'PDF descargado. Adjúntalo en WhatsApp desde el clip 📎.';
     }
   } catch (err) {
