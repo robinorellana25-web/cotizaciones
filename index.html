@@ -90,7 +90,7 @@
   .pt-arco{position:absolute;border-radius:50%;border-style:solid;border-color:#111;pointer-events:none}
   .pt-a1{width:250px;height:250px;left:-20px;top:-170px;border-width:36px}
   .pt-a3{width:200px;height:200px;right:-90px;top:-150px;border-width:28px}
-  .pt-a2{width:340px;height:340px;right:-170px;bottom:-190px;border-width:38px}
+  .pt-a2{width:340px;height:340px;right:-230px;bottom:-190px;border-width:38px}
   .pt-fondo{position:absolute;left:40px;bottom:60px;width:430px;opacity:.1;pointer-events:none}
   .pt-g{position:absolute;border-radius:50%;background:#ececec;pointer-events:none}
   .pt-g1{left:-30px;bottom:-40px;width:90px;height:140px}
@@ -533,7 +533,10 @@ function pintarLineas() {
         <div><label>Valor unitario (L)</label><input type="number" min="0" step="0.01" data-i="${i}" data-f="valor" value="${esc(l.valor)}" placeholder="0.00"></div>
         <div></div>
       </div>
-      <button class="btn sec" data-quitar="${i}" style="margin-top:8px">Quitar línea</button>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn sec" data-despues="${i}">+ Agregar otro producto aquí</button>
+        <button class="btn sec" data-quitar="${i}">Quitar línea</button>
+      </div>
     </div>`).join('');
 }
 
@@ -825,6 +828,14 @@ $('det-lineas').addEventListener('input', e => {
 });
 
 $('det-lineas').addEventListener('click', e => {
+  const d = e.target.closest('[data-despues]');
+  if (d) {
+    lineas.splice(+d.dataset.despues + 1, 0, lineaVacia());
+    pintarLineas();
+    renderDet();
+    programarDet();
+    return;
+  }
   const b = e.target.closest('[data-quitar]');
   if (!b) return;
   lineas.splice(+b.dataset.quitar, 1);
